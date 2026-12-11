@@ -118,10 +118,14 @@ main > section { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 .projects { padding-bottom: 72px; }
 .project {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 24px 56px;
+  gap: 24px;
   padding: 40px 0 48px;
   border-top: 1px solid var(--rule);
+}
+.p-top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px 56px;
 }
 .project:first-of-type { border-top: 0; padding-top: 0; }
 .p-head { align-self: start; position: sticky; top: 24px; }
@@ -212,7 +216,7 @@ main > section { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
 /* Small screens */
 @media (max-width: 860px) {
   body { font-size: 17px; }
-  .project { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .p-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .p-head { position: static; }
   .timeline li, .skill-list > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .method-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }

@@ -64,6 +64,7 @@
 
     <!-- App builder -->
     <article class="project" id="app-builder">
+      <div class="p-top">
       <div class="p-head">
         <h3>Agentic AI app builder</h3>
         <p class="p-what">Describe an app in a sentence. An agent writes a full Next.js and Supabase app, runs it in a sandbox, shows a live preview and publishes it to Vercel.</p>
@@ -79,6 +80,7 @@
           <div><dt>A refresh loses progress</dt><dd>Every step of a run is saved as an event and streamed over SSE, so a reconnecting browser replays what it missed.</dd></div>
         </dl>
       </div>
+      </div>
 
       <button class="under-btn" aria-expanded="false" aria-controls="under-app">Show how it works underneath</button>
       <div class="under" id="under-app" hidden>
@@ -90,6 +92,7 @@
 
     <!-- Screenshot search -->
     <article class="project" id="screenshots">
+      <div class="p-top">
       <div class="p-head">
         <h3>On-device screenshot search</h3>
         <p class="p-what">An Android app that finds any screenshot by what it shows, with the AI running entirely on the phone. In early access on Google Play.</p>
@@ -105,6 +108,7 @@
           <div><dt>Hundreds of unsorted images</dt><dd>Spherical k-means, seeded with k-means++, groups screenshots into pools on a background thread, and CLIP names each pool by matching it against text labels.</dd></div>
         </dl>
       </div>
+      </div>
 
       <button class="under-btn" aria-expanded="false" aria-controls="under-shots">Show how it works underneath</button>
       <div class="under" id="under-shots" hidden>
@@ -115,6 +119,7 @@
 
     <!-- AI interviewer -->
     <article class="project" id="interviewer">
+      <div class="p-top">
       <div class="p-head">
         <h3>Real-time voice AI interviewer</h3>
         <p class="p-what">A candidate shares their GitHub, then talks live with an AI interviewer that asks about their own projects and scores the conversation afterwards.</p>
@@ -130,6 +135,7 @@
           <div><dt>Scoring without slowing the call</dt><dd>Gemini scores the saved transcript after the call, asynchronously, and returns structured feedback.</dd></div>
         </dl>
       </div>
+      </div>
 
       <button class="under-btn" aria-expanded="false" aria-controls="under-int">Show how it works underneath</button>
       <div class="under" id="under-int" hidden>
@@ -140,6 +146,7 @@
 
     <!-- Perp exchange -->
     <article class="project" id="perp">
+      <div class="p-top">
       <div class="p-head">
         <h3>Perpetual futures exchange</h3>
         <p class="p-what">A working crypto derivatives exchange, built from scratch to learn how one runs: order matching, margin, funding, liquidation and a live trading screen.</p>
@@ -154,6 +161,7 @@
           <div><dt>Risk has to be handled</dt><dd>Mark prices, funding payments, liquidations, an insurance fund and auto-deleveraging keep accounts solvent when the market moves fast.</dd></div>
           <div><dt>Knowing the real limit</dt><dd>Load tests with k6 and custom Prometheus metrics showed about 100 orders a second at 0% failures (p95 129 ms). At 200 a second, I traced the bottleneck to a growing Redis stream backlog.</dd></div>
         </dl>
+      </div>
       </div>
 
       <button class="under-btn" aria-expanded="false" aria-controls="under-perp">Show how it works underneath</button>
