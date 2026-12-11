@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hameed Asmath, AI Engineer</title>
+<meta name="claude:search" content="Personal portfolio website of an AI engineer. It opens with a sentence split into tokenizer pieces and lets you type your own, then walks through four projects with the problems each solved and expandable architecture diagrams, followed by work history, working principles and skills. Light grey-green page with yellow and green highlighter marks.">
+<meta name="description" content="Hameed Asmath is an AI engineer who builds LLM systems from first principles: agent memory, voice AI, on-device ML and real-time systems.">
+<meta property="og:title" content="Hameed Asmath, AI Engineer">
+<meta property="og:description" content="AI systems built from first principles: agent memory, voice AI, on-device ML and real-time systems.">
+<meta property="og:image" content="assets/hameed.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318212B'/%3E%3Crect x='6' y='12' width='20' height='9' rx='2' fill='%23F4C542'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="top">
+  <a class="mark" href="#">Hameed Asmath</a>
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#work">Work</a>
+    <a href="#method">How I work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero: a sentence shown the way a tokenizer reads it -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-id">
+      <img src="assets/hameed.jpg" alt="Portrait of Hameed Asmath" width="88" height="88">
+      <div>
+        <p class="hero-name">Hameed Asmath</p>
+        <p class="hero-role">AI engineer, nearly 4 years in production</p>
+      </div>
+    </div>
+
+    <h1 id="hero-title" class="visually-hidden">I take AI systems apart until I understand them, then I build my own.</h1>
+    <div class="tokens" id="tokens" aria-hidden="true"></div>
+
+    <div class="tok-play">
+      <label for="tok-input">Type a sentence to see it split the same way</label>
+      <input id="tok-input" type="text" maxlength="90" autocomplete="off" spellcheck="false" placeholder="find the screenshot of my flight ticket">
+      <p class="tok-note">This is the GPT-2-style pre-tokenization step a tokenizer runs before byte-pair merges. I ported CLIP's tokenizer to Dart for an on-device search app, so the first thing on this page is the first thing a model sees.</p>
+    </div>
+
+    <p class="hero-lede">I build LLM systems that hold up in production: real-time voice agents, retrieval, agent memory and on-device ML. When something works, I want to know why. When it breaks, I go underneath it.</p>
+
+    <ul class="hero-links">
+      <li><a href="https://github.com/HameedAsmath">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/hameed-asmath-973462191">LinkedIn</a></li>
+      <li><a href="mailto:hameedasmath2001@gmail.com">hameedasmath2001@gmail.com</a></li>
+      <li><a href="https://leetcode.com/u/Hameed_Asmath/">LeetCode</a></li>
+    </ul>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="section-title">Four systems, and the problems each one solved</h2>
+
+    <!-- App builder -->
+    <article class="project" id="app-builder">
+      <div class="p-head">
+        <h3>Agentic AI app builder</h3>
+        <p class="p-what">Describe an app in a sentence. An agent writes a full Next.js and Supabase app, runs it in a sandbox, shows a live preview and publishes it to Vercel.</p>
+        <ul class="p-links" data-links="appBuilder"></ul>
+      </div>
+
+      <div class="solved">
+        <h4>Problems I solved</h4>
+        <dl>
+          <div><dt>Agents forget their users</dt><dd>I designed three layers of memory: preferences extracted by LangMem into Postgres and shared across projects, project notes versioned in git with the code, and a rolling summary that keeps the prompt small.</dd></div>
+          <div><dt>Generated code is untrusted</dt><dd>Every project runs in its own E2B sandbox. Secrets and OAuth tokens stay on the worker, and project files live outside the sandbox so they outlive it.</dd></div>
+          <div><dt>Runs fail halfway</dt><dd>Agent runs take minutes, so they run in a separate worker fed by a Postgres queue, not inside a web request. If a worker dies, its runs are marked failed with a reason instead of hanging. If a production build fails, the agent reads the error and fixes it before publishing.</dd></div>
+          <div><dt>A refresh loses progress</dt><dd>Every step of a run is saved as an event and streamed over SSE, so a reconnecting browser replays what it missed.</dd></div>
+        </dl>
+      </div>
+
+      <button class="under-btn" aria-expanded="false" aria-controls="under-app">Show how it works underneath</button>
+      <div class="under" id="under-app" hidden>
+        <figure class="diagram" data-diagram="appBuilder"><figcaption>Runs leave the request path. Memory feeds the agent; the sandbox isolates what it builds.</figcaption></figure>
+        <p class="stack"><span>Python 3.12</span><span>FastAPI</span><span>SQLAlchemy</span><span>LangGraph Deep Agents</span><span>Claude</span><span>LangMem</span><span>E2B</span><span>PostgreSQL</span><span>Next.js</span><span>LangSmith</span></p>
+        <p class="aside">Every major decision is written down as an architecture decision record, twelve so far, from the job queue to long-term memory.</p>
+      </div>
+    </article>
+
+    <!-- Screenshot search -->
+    <article class="project" id="screenshots">
+      <div class="p-head">
+        <h3>On-device screenshot search</h3>
+        <p class="p-what">An Android app that finds any screenshot by what it shows, with the AI running entirely on the phone. In early access on Google Play.</p>
+        <ul class="p-links" data-links="screenshots"></ul>
+      </div>
+
+      <div class="solved">
+        <h4>Problems I solved</h4>
+        <dl>
+          <div><dt>Screenshots get lost</dt><dd>In Google Photos, screenshots pile up next to camera photos, and you can only find one if you remember when you took it. Here you search by meaning: type what you remember and the right image comes up.</dd></div>
+          <div><dt>Screenshots are private</dt><dd>They hold tickets, chats and bank details. When a server-side model was suggested, I kept inference on the phone instead: a quantized CLIP model runs through ONNX Runtime, so no image leaves the device.</dd></div>
+          <div><dt>CLIP in Dart</dt><dd>CLIP needs its own byte-level BPE tokenizer and image preprocessing before the model runs. I ported both to Dart myself instead of adding a server.</dd></div>
+          <div><dt>Hundreds of unsorted images</dt><dd>Spherical k-means, seeded with k-means++, groups screenshots into pools on a background thread, and CLIP names each pool by matching it against text labels.</dd></div>
+        </dl>
+      </div>
+
+      <button class="under-btn" aria-expanded="false" aria-controls="under-shots">Show how it works underneath</button>
+      <div class="under" id="under-shots" hidden>
+        <figure class="diagram" data-diagram="screenshots"><figcaption>Images and words meet in one 512-dimension space, and both paths run on the phone.</figcaption></figure>
+        <p class="stack"><span>Flutter</span><span>Dart</span><span>ONNX Runtime</span><span>CLIP ViT-B/32 (quantized)</span><span>SQLite</span><span>Riverpod</span></p>
+      </div>
+    </article>
+
+    <!-- AI interviewer -->
+    <article class="project" id="interviewer">
+      <div class="p-head">
+        <h3>Real-time voice AI interviewer</h3>
+        <p class="p-what">A candidate shares their GitHub, then talks live with an AI interviewer that asks about their own projects and scores the conversation afterwards.</p>
+        <ul class="p-links" data-links="interviewer"></ul>
+      </div>
+
+      <div class="solved">
+        <h4>Problems I solved</h4>
+        <dl>
+          <div><dt>Voice lag kills conversation</dt><dd>Audio flows straight between the browser and OpenAI Realtime over WebRTC. My server only relays the connection offer, so it never sits in the audio path.</dd></div>
+          <div><dt>Recording without slowing the call</dt><dd>A separate sideband WebSocket captures the interviewer's side of the transcript, and Deepgram transcribes the candidate live, without touching the audio stream.</dd></div>
+          <div><dt>Generic questions</dt><dd>Questions come from the candidate's own repositories, so each interview is about work they actually did.</dd></div>
+          <div><dt>Scoring without slowing the call</dt><dd>Gemini scores the saved transcript after the call, asynchronously, and returns structured feedback.</dd></div>
+        </dl>
+      </div>
+
+      <button class="under-btn" aria-expanded="false" aria-controls="under-int">Show how it works underneath</button>
+      <div class="under" id="under-int" hidden>
+        <figure class="diagram" data-diagram="interviewer"><figcaption>The server sets up the call and keeps records; the voice itself never passes through it.</figcaption></figure>
+        <p class="stack"><span>React</span><span>Bun</span><span>Express</span><span>Prisma</span><span>PostgreSQL</span><span>OpenAI Realtime</span><span>WebRTC</span><span>Deepgram</span><span>Gemini</span><span>Turborepo</span></p>
+      </div>
+    </article>
+
+    <!-- Perp exchange -->
+    <article class="project" id="perp">
+      <div class="p-head">
+        <h3>Perpetual futures exchange</h3>
+        <p class="p-what">A working crypto derivatives exchange, built from scratch to learn how one runs: order matching, margin, funding, liquidation and a live trading screen.</p>
+        <ul class="p-links" data-links="perp"></ul>
+      </div>
+
+      <div class="solved">
+        <h4>Problems I solved</h4>
+        <dl>
+          <div><dt>Matching has to be fast</dt><dd>A database can't sit on the hot path of every order, so the order book, positions and balances live in memory. Orders, fills and candles are written to PostgreSQL after matching, not before.</dd></div>
+          <div><dt>Memory disappears on a crash</dt><dd>The engine saves a snapshot of users, positions and the order book, and restores it on restart. Orders arrive through Redis Streams and are acknowledged only after the engine processes them, so an order caught in a crash stays pending instead of vanishing.</dd></div>
+          <div><dt>Risk has to be handled</dt><dd>Mark prices, funding payments, liquidations, an insurance fund and auto-deleveraging keep accounts solvent when the market moves fast.</dd></div>
+          <div><dt>Knowing the real limit</dt><dd>Load tests with k6 and custom Prometheus metrics showed about 100 orders a second at 0% failures (p95 129 ms). At 200 a second, I traced the bottleneck to a growing Redis stream backlog.</dd></div>
+        </dl>
+      </div>
+
+      <button class="under-btn" aria-expanded="false" aria-controls="under-perp">Show how it works underneath</button>
+      <div class="under" id="under-perp" hidden>
+        <figure class="diagram" data-diagram="perp"><figcaption>The engine owns state in memory; everything durable happens beside it, never in front of it.</figcaption></figure>
+        <p class="stack"><span>TypeScript</span><span>Bun</span><span>Redis Streams</span><span>WebSockets</span><span>PostgreSQL</span><span>Prisma</span><span>React</span><span>Prometheus</span><span>Grafana</span><span>k6</span></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="work" aria-labelledby="work-title">
+    <h2 id="work-title" class="section-title">Where I've worked</h2>
+    <ol class="timeline">
+      <li>
+        <p class="when">Jul 2025 to now</p>
+        <div>
+          <h3>AI Engineer, Spark18</h3>
+          <p>Real-time voice AI with Python, FastAPI, WebRTC, speech-to-text and text-to-speech. An AI interviewer driven by LLM orchestration. A RAG platform for enterprise knowledge on LangChain, LangGraph and Qdrant. Observability with Pydantic Logfire, then lower inference cost through better prompts, caching and async processing.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">May 2023 to Jun 2025</p>
+        <div>
+          <h3>AI Engineer, SurveySparrow</h3>
+          <p>Built and improved Infer AI, the LLM features inside the ThriveSparrow HR platform. REST APIs and full-stack features with Node.js, Express, React and PostgreSQL. On my own initiative, an n8n workflow that compared Slack messages with leave records and emailed people who had not applied for leave.</p>
+        </div>
+      </li>
+      <li>
+        <p class="when">2019 to 2023</p>
+        <div>
+          <h3>B.E. Mechatronics Engineering, Chennai Institute of Technology</h3>
+          <p>CGPA 8.76, First Class with Distinction. ₹4,00,000 merit scholarship and a place in the top 50 of the Anna University rank list. Mechatronics taught me to see any machine as sensors, controllers and feedback, which is still how I read software.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Method -->
+  <section id="method" class="method" aria-labelledby="method-title">
+    <h2 id="method-title" class="section-title">How I work</h2>
+    <div class="method-grid">
+      <div><h3>Ask why before how</h3><p>When converting CLIP to another format looked like the fix, I asked whether the conversion was needed at all. It wasn't.</p></div>
+      <div><h3>Privacy is a design constraint</h3><p>If the data is personal, the model goes to the data, not the other way round.</p></div>
+      <div><h3>Measure before believing</h3><p>No optimisation without numbers first: latency, token usage, failures, orders per second.</p></div>
+      <div><h3>Write decisions down</h3><p>Architecture decision records, so the next person, or the next me, knows why things are the way they are.</p></div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="section-title">Tools I use</h2>
+    <dl class="skill-list">
+      <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Dart</dd></div>
+      <div><dt>LLMs and agents</dt><dd>LangGraph, Deep Agents, LangChain, LangMem, BAML, RAG, tool calling, Claude, OpenAI, Gemini</dd></div>
+      <div><dt>Models and retrieval</dt><dd>CLIP, ONNX Runtime, Hugging Face, embeddings, Qdrant, LoRA fine-tuning</dd></div>
+      <div><dt>Voice</dt><dd>OpenAI Realtime, WebRTC, Deepgram, speech-to-text, text-to-speech</dd></div>
+      <div><dt>Backend and data</dt><dd>FastAPI, Node.js, Express, Bun, WebSockets, SSE, PostgreSQL, Redis, MongoDB, SQLite, Prisma</dd></div>
+      <div><dt>Frontend and mobile</dt><dd>React, Next.js, Flutter, Riverpod, Tailwind CSS</dd></div>
+      <div><dt>Infrastructure</dt><dd>Docker, Kubernetes, AWS, E2B, Vercel, GitHub Actions, Prometheus, Grafana, k6, LangSmith, Logfire</dd></div>
+    </dl>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Building something that has to work underneath too? Let's talk.</h2>
+    <ul class="contact-links">
+      <li><a href="mailto:hameedasmath2001@gmail.com">hameedasmath2001@gmail.com</a></li>
+      <li><a href="https://linkedin.com/in/hameed-asmath-973462191">LinkedIn</a></li>
+      <li><a href="https://github.com/HameedAsmath">GitHub</a></li>
+    </ul>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
